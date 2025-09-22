@@ -1,0 +1,60 @@
+<div class="account-container">
+  <div class="account-header">
+    <h2 class="account-title">Cuentas</h2>
+    <div class="account-actions">
+      <input type="text" placeholder="Buscar..." [(ngModel)]="searchText" />
+      <button class="btn-new" (click)="openNewAccount()">Nuevo</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Tipo</th>
+          <th>Saldo</th>
+          <th>Estado</th>
+          <th>Cliente</th>
+          <th>Creado</th>
+          <th class="th-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let account of filteredAccounts()">
+          <td>{{ account.number }}</td>
+          <td>{{ account.typeName }}</td>
+          <td>{{ account.balance | currency }}</td>
+          <td>{{ account.state ? 'Activo' : 'Inactivo' }}</td>
+          <td>{{ account.customer }}</td>
+          <td>{{ account.createdAt | date:'short' }}</td>
+          <td>
+            <div class="actions-wrapper">
+              <!-- Botón Editar -->
+              <button (click)="editAccount(account)" title="Editar" class="btn-action">
+                <img src="icons/edit.svg" alt="Editar" width="20" height="20">
+              </button>
+
+              <!-- Botón Eliminar -->
+              <button (click)="deleteAccount(account)" title="Eliminar" class="btn-action">
+                <img src="icons/delete.svg" alt="Eliminar" width="20" height="20">
+              </button>
+
+              <!-- Botón Activar/Inactivar -->
+              <button (click)="toggleChangeState(account)"
+                [title]="account.state ? 'Inactivar' : 'Activar'" class="btn-action btn-toggle">
+                <img [src]="account.state ? 'icons/toggleOff.svg' : 'icons/toggleOn.svg'" alt="Toggle">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-account-form *ngIf="showAccountForm"
+  [idAccount]="idAccountEdit"
+  (close)="closeAccountForm()"
+  (loadAccounts)="loadAccounts()">
+</app-account-form>

@@ -1,0 +1,29 @@
+<div class="report-container">
+    <div class="report-header">
+        <h2 class="report-title">Reporte</h2>
+        <div class="report-actions">
+            <input type="text" placeholder="Buscar..." [(ngModel)]="searchText" />
+            <button class="btn-new" (click)="export()">Exportar</button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Número Cuenta</th>
+                    <th>Tipo</th>
+                    <th>Saldo Inicial</th>
+                    <th>Estado</th>
+                    <th>Movimiento</th>
+                    <th>Saldo Disponible</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+</div>

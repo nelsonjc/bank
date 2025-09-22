@@ -1,0 +1,157 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Service\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\tansactions\\handlers\\updatetransactioncommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA706DF2-E35F-4B69-821B-85283110A1C7}|Bank.API.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.service\\controllers\\transactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA706DF2-E35F-4B69-821B-85283110A1C7}|Bank.API.csproj|solutionrelative:controllers\\transactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\tansactions\\handlers\\deletetransactioncommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\tansactions\\handlers\\createtransactioncommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\services\\transactionvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\tansactions\\commands\\updatetransactioncommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\tansactions\\handlers\\getalltransactionsqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DD59C6C1-43F0-42D2-9E3B-54EC45B8EFF3}|..\\Bank.Application\\Bank.Application.csproj|c:\\users\\nelson jaramillo\\develop\\bank\\bank.application\\cqrs\\accounts\\handlers\\createaccountcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TransactionValidator.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\Services\\TransactionValidator.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\Services\\TransactionValidator.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\Services\\TransactionValidator.cs",
+              "RelativeToolTip": "..\\Bank.Application\\Services\\TransactionValidator.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwFMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T21:54:15.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UpdateTransactionCommandHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\UpdateTransactionCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\UpdateTransactionCommandHandler.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\UpdateTransactionCommandHandler.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\UpdateTransactionCommandHandler.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwCkAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T21:12:50.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreateTransactionCommandHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\CreateTransactionCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\CreateTransactionCommandHandler.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\CreateTransactionCommandHandler.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\CreateTransactionCommandHandler.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T20:12:48.641Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GetAllTransactionsQueryHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\GetAllTransactionsQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\GetAllTransactionsQueryHandler.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\GetAllTransactionsQueryHandler.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\GetAllTransactionsQueryHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAACRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T21:09:13.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CreateAccountCommandHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Accounts\\Handlers\\CreateAccountCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Accounts\\Handlers\\CreateAccountCommandHandler.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Accounts\\Handlers\\CreateAccountCommandHandler.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Accounts\\Handlers\\CreateAccountCommandHandler.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwDIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T20:15:21.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TransactionController.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Service\\Controllers\\TransactionController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TransactionController.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Service\\Controllers\\TransactionController.cs",
+              "RelativeToolTip": "Controllers\\TransactionController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAA9wCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T20:09:29.393Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DeleteTransactionCommandHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\DeleteTransactionCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\DeleteTransactionCommandHandler.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Handlers\\DeleteTransactionCommandHandler.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Tansactions\\Handlers\\DeleteTransactionCommandHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T20:12:49.695Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UpdateTransactionCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Commands\\UpdateTransactionCommand.cs",
+              "RelativeDocumentMoniker": "..\\Bank.Application\\CQRS\\Tansactions\\Commands\\UpdateTransactionCommand.cs",
+              "ToolTip": "C:\\Users\\Nelson Jaramillo\\Develop\\Bank\\Bank.Application\\CQRS\\Tansactions\\Commands\\UpdateTransactionCommand.cs",
+              "RelativeToolTip": "..\\Bank.Application\\CQRS\\Tansactions\\Commands\\UpdateTransactionCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAsAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T21:36:44.256Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

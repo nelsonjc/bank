@@ -1,0 +1,51 @@
+<div class="modal-backdrop">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto; padding: 20px;">
+    <h3>{{ transaction ? 'Editar Movimiento' : 'Nuevo Movimiento' }}</h3>
+
+    <form [formGroup]="transactionForm" (ngSubmit)="onSubmit($event)">
+
+      <div>
+        <label>Tipo</label>
+        <select formControlName="transactionType">
+          <option [ngValue]="null">Seleccione...</option>
+          <option *ngFor="let t of transactionTypes" [ngValue]="t.id">{{ t.name }}</option>
+        </select>
+        <div *ngIf="transactionForm.get('transactionType')?.invalid && transactionForm.get('transactionType')?.touched"
+          class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <div>
+        <label>Valor</label>
+        <input type="number" formControlName="value" step="0.01" />
+        <div *ngIf="transactionForm.get('value')?.invalid && transactionForm.get('value')?.touched" class="error">
+          Este campo es obligatorio y debe ser mayor a 0.
+        </div>
+      </div>
+
+      <div class="autocomplete-container">
+        <label>Cuenta</label>
+        <input type="text" placeholder="Buscar cuenta..." formControlName="idAccountText" (focus)="onAccountFocus()"
+          (blur)="onAccountBlur()" (input)="filterAccounts()" />
+
+
+        <ul *ngIf="showAccountDropdown && filteredAccounts.length" class="autocomplete-list">
+          <li *ngFor="let acc of filteredAccounts" (mousedown)="selectAccount(acc)">
+            {{ acc.number }} - {{ acc.customer }}
+          </li>
+        </ul>
+
+        <div *ngIf="transactionForm.get('idAccount')?.invalid && transactionForm.get('idAccount')?.touched"
+          class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-save">Guardar</button>
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

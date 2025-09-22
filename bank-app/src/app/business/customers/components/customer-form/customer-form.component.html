@@ -1,0 +1,100 @@
+<div class="modal-backdrop">
+  <div class="modal-content">
+    <h3>{{ customer ? 'Editar Cliente' : 'Nuevo Cliente' }}</h3>
+
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit($event)">
+
+      <!-- Nombre -->
+      <div>
+        <label>Nombre</label>
+        <input type="text" formControlName="name" />
+        <div *ngIf="customerForm.get('name')?.invalid && customerForm.get('name')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Género -->
+      <div>
+        <label>Género</label>
+        <select formControlName="gender">
+          <option value="">Seleccione...</option>
+          <option *ngFor="let g of genders" [value]="g.id">{{ g.name }}</option>
+        </select>
+        <div *ngIf="customerForm.get('gender')?.invalid && customerForm.get('gender')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Edad -->
+      <div>
+        <label>Edad</label>
+        <input type="number" formControlName="age" />
+        <div *ngIf="customerForm.get('age')?.invalid && customerForm.get('age')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Identificación -->
+      <div>
+        <label>Identificación</label>
+        <input type="text" formControlName="identificationNumber" />
+        <div
+          *ngIf="customerForm.get('identificationNumber')?.invalid && customerForm.get('identificationNumber')?.touched"
+          class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Dirección -->
+      <div>
+        <label>Dirección</label>
+        <input type="text" formControlName="address" />
+        <div *ngIf="customerForm.get('address')?.invalid && customerForm.get('address')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Teléfono -->
+      <div>
+        <label>Teléfono</label>
+        <input type="text" formControlName="phoneNumber" />
+        <div *ngIf="customerForm.get('phoneNumber')?.invalid && customerForm.get('phoneNumber')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Estado -->
+      <div>
+        <label>Estado</label>
+        <select formControlName="state">
+          <option [value]="true">Activo</option>
+          <option [value]="false">Inactivo</option>
+        </select>
+      </div>
+
+      <!-- Password (solo creación) -->
+      <div *ngIf="!isEdit">
+        <label>Contraseña</label>
+        <input type="password" formControlName="password" />
+        <div *ngIf="customerForm.get('password')?.invalid && customerForm.get('password')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+
+        <label>Repetir Contraseña</label>
+        <input type="password" formControlName="repeatPassword" />
+        <div *ngIf="customerForm.get('repeatPassword')?.invalid && customerForm.get('repeatPassword')?.touched"
+          class="error">
+          Este campo es obligatorio.
+        </div>
+        <div *ngIf="customerForm.errors?.['mismatch']" class="error">
+          Las contraseñas no coinciden.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-save">Guardar</button>
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

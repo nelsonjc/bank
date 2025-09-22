@@ -1,0 +1,62 @@
+<div class="customer-container">
+    <div class="customer-header">
+        <h2 class="customer-title">Clientes</h2>
+        <div class="customer-actions">
+            <input type="text" placeholder="Buscar..." [(ngModel)]="searchText" />
+            <button class="btn-new" (click)="openNewCustomer()">Nuevo</button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Género</th>
+                    <th>Edad</th>
+                    <th>Identificación</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Creado</th>
+                    <th class="th-acctions">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let cliente of filteredClientes()">
+                    <td>{{ cliente.name }}</td>
+                    <td>{{ cliente.genderName }}</td>
+                    <td>{{ cliente.age }}</td>
+                    <td>{{ cliente.identificationNumber }}</td>
+                    <td>{{ cliente.address }}</td>
+                    <td>{{ cliente.phoneNumber }}</td>
+                    <td>{{ cliente.state ? 'Activo' : 'Inactivo' }}</td>
+                    <td>{{ cliente.createdAt | date: 'short' }}</td>
+                    <td>
+                        <div class="actions-wrapper">
+                            <!-- Botón Editar -->
+                            <button (click)="editCustomer(cliente)" title="Editar" class="btn-action">
+                                <img src="icons/edit.svg" alt="Editar" width="20" height="20">
+                            </button>
+
+                            <!-- Botón Eliminar -->
+                            <button (click)="deleteCustomer(cliente)" title="Eliminar" class="btn-action">
+                                <img src="icons/delete.svg" alt="Eliminar" width="20" height="20">
+                            </button>
+
+                            <!-- Botón Activar/Inactivar -->
+                            <button (click)="toggleChangeState(cliente)"
+                                [title]="cliente.state ? 'Inactivar' : 'Activar'" class="btn-action btn-toggle">
+                                <img [src]="cliente.state ? 'icons/toggleOff.svg' : 'icons/toggleOn.svg'"
+                                    alt="Inactivar">
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<app-customer-form *ngIf="showCustomerForm" [idCustomer]="idCustomerEdit" (close)="closeNewCustomer()"
+    (loadCustomers)="loadCustomers()"></app-customer-form>

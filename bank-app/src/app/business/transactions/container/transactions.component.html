@@ -1,0 +1,55 @@
+<div class="transaction-container">
+    <div class="transaction-header">
+        <h2 class="transaction-title">Movimientos</h2>
+        <div class="transaction-actions">
+            <input type="text" placeholder="Buscar..." [(ngModel)]="searchText" />
+            <button class="btn-new" (click)="openNewTransaction()">Nueva</button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Balance</th>
+                    <th>Cuenta</th>
+                    <th>Cliente</th>
+                    <th>Creado</th>
+                    <th>Actualizado</th>
+                    <th class="th-actions">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let transaction of filteredTransactions()">
+                    <td>{{ transaction.transactionTypeName }}</td>
+                    <td>{{ transaction.value | currency }}</td>
+                    <td>{{ transaction.balance | currency }}</td>
+                    <td>{{ transaction.account }}</td>
+                    <td>{{ transaction.customer }}</td>
+                    <td>{{ transaction.createdAt | date:'short' }}</td>
+                    <td>{{ transaction.updatedAt ? (transaction.updatedAt | date:'short') : '-' }}</td>
+                    <td>
+                        <div class="actions-wrapper">
+                            <!-- Botón Editar -->
+                            <button (click)="editTransaction(transaction)" title="Editar" class="btn-action">
+                                <img src="icons/edit.svg" alt="Editar" width="20" height="20">
+                            </button>
+
+                            <!-- Botón Eliminar -->
+                            <button (click)="deleteTransaction(transaction)" title="Eliminar" class="btn-action">
+                                <img src="icons/delete.svg" alt="Eliminar" width="20" height="20">
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal para crear/editar transacción -->
+<app-transaction-form *ngIf="showTransactionForm" [idTransaction]="idTransactionEdit" (close)="closeTransactionForm()"
+    (loadTransactions)="loadTransactions()">
+</app-transaction-form>

@@ -1,0 +1,71 @@
+<!-- account-form.component.html -->
+<div class="modal-backdrop">
+  <div class="modal-content" style="max-height: 80vh; overflow-y: auto; padding: 20px;">
+    <h3>{{ account ? 'Editar Cuenta' : 'Nueva Cuenta' }}</h3>
+
+    <form [formGroup]="accountForm" (ngSubmit)="onSubmit($event)">
+
+      <!-- Cliente -->
+      <div class="autocomplete-container">
+        <label>Cliente</label>
+        <input type="text" placeholder="Buscar cliente..." [formControl]="customerControl" (focus)="showDropdown = true"
+          (blur)="onBlur()" />
+
+        <ul *ngIf="showDropdown && filteredCustomers.length" class="autocomplete-list">
+          <li *ngFor="let c of filteredCustomers" (mousedown)="selectCustomer(c)">
+            {{ c.name }}
+          </li>
+        </ul>
+
+        <div *ngIf="accountForm.get('idCustomer')?.invalid && accountForm.get('idCustomer')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Número de cuenta -->
+      <div>
+        <label>Número</label>
+        <input type="text" formControlName="number" />
+        <div *ngIf="accountForm.get('number')?.invalid && accountForm.get('number')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Tipo -->
+      <div>
+        <label>Tipo</label>
+        <select formControlName="accountType">
+          <option [ngValue]="null">Seleccione...</option>
+          <option *ngFor="let t of accountTypes" [ngValue]="t.id">{{ t.name }}</option>
+        </select>
+        <div *ngIf="accountForm.get('accountType')?.invalid && accountForm.get('accountType')?.touched" class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Saldo Inicial -->
+      <div>
+        <label>Saldo Inicial</label>
+        <input type="number" formControlName="openingBalance" step="0.01" />
+        <div *ngIf="accountForm.get('openingBalance')?.invalid && accountForm.get('openingBalance')?.touched"
+          class="error">
+          Este campo es obligatorio.
+        </div>
+      </div>
+
+      <!-- Estado -->
+      <div>
+        <label>Estado</label>
+        <select formControlName="state">
+          <option [value]="true">Activo</option>
+          <option [value]="false">Inactivo</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-save">Guardar</button>
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

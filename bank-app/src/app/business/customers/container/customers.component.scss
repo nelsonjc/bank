@@ -1,0 +1,38 @@
+.customer-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.customer-title {
+  margin: 0;
+  color: #000000;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.customer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.customer-actions input {
+  flex: 1;
+  max-width: 200px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn-new {
+  padding: 8px 16px;
+  background-color: gold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
