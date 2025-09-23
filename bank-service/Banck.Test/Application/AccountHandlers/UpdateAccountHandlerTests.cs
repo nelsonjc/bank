@@ -24,8 +24,8 @@ namespace Bank.Test.Application.AccountHandlers
         [Test]
         public async Task Handle_ShouldUpdateAccount_WhenAccountExists()
         {
-            // Arrange
             var accountId = Guid.NewGuid();
+            var customerId = Guid.NewGuid();
             var account = new Account
             {
                 Id = accountId,
@@ -34,20 +34,23 @@ namespace Bank.Test.Application.AccountHandlers
                 OpeningBalance = 500m
             };
 
-            var command = new UpdateAccountCommand(accountId, "67890", AccountType.Corriente, 1000m);
+            var command = new UpdateAccountCommand(accountId, customerId, "67890", AccountType.Corriente, 1000m, true);
+
+            _unitOfWorkMock.Setup(u => u.CustomerRepository.GetByIdAsync(customerId))
+                .ReturnsAsync(new Domain.Entities.Customer { Id = customerId });
 
             _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId))
                 .ReturnsAsync(account);
 
-            // Act
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            // Assert
             result.Success.Should().BeTrue();
             result.Data.Should().BeTrue();
             account.Number.Should().Be("67890");
             account.AccountType.Should().Be(AccountType.Corriente);
             account.OpeningBalance.Should().Be(1000m);
+            account.IdCustomer.Should().Be(customerId);
+            account.State.Should().BeTrue();
 
             _unitOfWorkMock.Verify(u => u.AccountRepository.Update(It.IsAny<Account>()), Times.Once);
             _unitOfWorkMock.Verify(u => u.SaveChangeAsync(), Times.Once);
@@ -56,16 +59,19 @@ namespace Bank.Test.Application.AccountHandlers
         [Test]
         public async Task Handle_ShouldFail_WhenAccountDoesNotExist()
         {
-            // Arrange
-            var command = new UpdateAccountCommand(Guid.NewGuid(), "11111", AccountType.Ahorro, 200m);
+            var accountId = Guid.NewGuid();
+            var customerId = Guid.NewGuid();
 
-            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(command.Id))
+            var command = new UpdateAccountCommand(accountId, customerId, "11111", AccountType.Ahorro, 200m, true);
+
+            _unitOfWorkMock.Setup(u => u.CustomerRepository.GetByIdAsync(customerId))
+                .ReturnsAsync(new Domain.Entities.Customer { Id = customerId });
+
+            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId))
                 .ReturnsAsync((Account)null);
 
-            // Act
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            // Assert
             result.Success.Should().BeFalse();
             result.Error.Should().Contain("Account not found");
 
@@ -74,13 +80,37 @@ namespace Bank.Test.Application.AccountHandlers
         }
 
         [Test]
+        public async Task Handle_ShouldFail_WhenCustomerDoesNotExist()
+        {
+            var accountId = Guid.NewGuid();
+            var customerId = Guid.NewGuid();
+
+            var command = new UpdateAccountCommand(accountId, customerId, "11111", AccountType.Ahorro, 200m, true);
+
+            _unitOfWorkMock.Setup(u => u.CustomerRepository.GetByIdAsync(customerId))
+                .ReturnsAsync((Domain.Entities.Customer)null);
+
+            var result = await _handler.Handle(command, CancellationToken.None);
+
+            result.Success.Should().BeFalse();
+            result.Error.Should().Contain("Customer not exists.");
+
+            _unitOfWorkMock.Verify(u => u.AccountRepository.GetByIdAsync(It.IsAny<Guid>()), Times.Never);
+            _unitOfWorkMock.Verify(u => u.AccountRepository.Update(It.IsAny<Account>()), Times.Never);
+            _unitOfWorkMock.Verify(u => u.SaveChangeAsync(), Times.Never);
+        }
+
+        [Test]
         public async Task Handle_ShouldFail_WhenRepositoryThrowsException()
         {
-            // Arrange
             var accountId = Guid.NewGuid();
+            var customerId = Guid.NewGuid();
             var account = new Account { Id = accountId };
 
-            var command = new UpdateAccountCommand(accountId, "22222", AccountType.Corriente, 300m);
+            var command = new UpdateAccountCommand(accountId, customerId, "22222", AccountType.Corriente, 300m, true);
+
+            _unitOfWorkMock.Setup(u => u.CustomerRepository.GetByIdAsync(customerId))
+                .ReturnsAsync(new Domain.Entities.Customer { Id = customerId });
 
             _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId))
                 .ReturnsAsync(account);
@@ -88,12 +118,12 @@ namespace Bank.Test.Application.AccountHandlers
             _unitOfWorkMock.Setup(u => u.AccountRepository.Update(It.IsAny<Account>()))
                 .Throws(new Exception("DB error"));
 
-            // Act
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            // Assert
             result.Success.Should().BeFalse();
             result.Error.Should().Contain("DB error");
+
+            _unitOfWorkMock.Verify(u => u.SaveChangeAsync(), Times.Never);
         }
     }
 }

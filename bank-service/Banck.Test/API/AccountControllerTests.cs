@@ -2,6 +2,7 @@
 using Bank.Application.Abstractions;
 using Bank.Application.CQRS.Accounts.Commands;
 using Bank.Application.CQRS.Accounts.Queries;
+using Bank.Application.DTOs;
 using Bank.Domain.Common;
 using Bank.Domain.Entities;
 using FluentAssertions;
@@ -35,24 +36,26 @@ namespace Bank.Test.API
         public async Task GetById_ShouldReturnOk_WhenAccountExists()
         {
             var id = Guid.NewGuid();
-            var account = new Account { Id = id, Number = "123" };
+            var account = new AccountDto { IdAccount = id, Number = "123" };
             _queryDispatcherMock
-                .Setup(q => q.Dispatch<GetAccountByIdQuery, Result<Account>>(It.IsAny<GetAccountByIdQuery>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(Result<Account>.Ok(account));
+                .Setup(q => q.Dispatch<GetAccountByIdQuery, Result<AccountDto>>(It.IsAny<GetAccountByIdQuery>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Result<AccountDto>.Ok(account));
 
             var result = await _controller.GetById(id, CancellationToken.None);
 
             result.Should().BeOfType<OkObjectResult>()
-                .Which.Value.Should().Be(account);
+                .Which.Value.Should().BeOfType<Result<AccountDto>>()
+                .Which.Data.Should().BeEquivalentTo(account);
         }
+
 
         [Test]
         public async Task GetById_ShouldReturnNotFound_WhenAccountDoesNotExist()
         {
             var id = Guid.NewGuid();
             _queryDispatcherMock
-                .Setup(q => q.Dispatch<GetAccountByIdQuery, Result<Account>>(It.IsAny<GetAccountByIdQuery>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(Result<Account>.Fail("Account not found"));
+                .Setup(q => q.Dispatch<GetAccountByIdQuery, Result<AccountDto>>(It.IsAny<GetAccountByIdQuery>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Result<AccountDto>.Fail("Account not found"));
 
             var result = await _controller.GetById(id, CancellationToken.None);
 
@@ -63,21 +66,23 @@ namespace Bank.Test.API
         [Test]
         public async Task GetAll_ShouldReturnOk_WithAccounts()
         {
-            var accounts = new List<Account> { new Account { Id = Guid.NewGuid(), Number = "111" } };
+            var accounts = new List<AccountDto> { new() { IdAccount = Guid.NewGuid(), Number = "111" } };
             _queryDispatcherMock
-                .Setup(q => q.Dispatch<GetAllAccountsQuery, Result<IEnumerable<Account>>>(It.IsAny<GetAllAccountsQuery>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(Result<IEnumerable<Account>>.Ok(accounts));
+                .Setup(q => q.Dispatch<GetAllAccountsQuery, Result<IEnumerable<AccountDto>>>(It.IsAny<GetAllAccountsQuery>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Result<IEnumerable<AccountDto>>.Ok(accounts));
 
             var result = await _controller.GetAll(CancellationToken.None);
 
             result.Should().BeOfType<OkObjectResult>()
-                .Which.Value.Should().BeEquivalentTo(accounts);
+                .Which.Value.Should().BeOfType<Result<IEnumerable<AccountDto>>>()
+                .Which.Data.Should().BeEquivalentTo(accounts);
         }
+
 
         [Test]
         public async Task Create_ShouldReturnOk_WhenSuccess()
         {
-            var command = new CreateAccountCommand("123", AccountType.Ahorro, 500m);
+            var command = new CreateAccountCommand(Guid.NewGuid(), "123", AccountType.Ahorro, 500m, true);
             var accountId = Guid.NewGuid();
             _commandDispatcherMock
                 .Setup(c => c.Dispatch<CreateAccountCommand, Result<Guid>>(command, It.IsAny<CancellationToken>()))
@@ -86,13 +91,15 @@ namespace Bank.Test.API
             var result = await _controller.Create(command, CancellationToken.None);
 
             result.Should().BeOfType<OkObjectResult>()
-                .Which.Value.Should().Be(accountId);
+                .Which.Value.Should().BeOfType<Result<Guid>>()
+                .Which.Data.Should().Be(accountId);
         }
+
 
         [Test]
         public async Task Create_ShouldReturnBadRequest_WhenFails()
         {
-            var command = new CreateAccountCommand("123", AccountType.Ahorro, 500m);
+            var command = new CreateAccountCommand(Guid.NewGuid(), "123", AccountType.Ahorro, 500m, true);
             _commandDispatcherMock
                 .Setup(c => c.Dispatch<CreateAccountCommand, Result<Guid>>(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(Result<Guid>.Fail("Error"));
@@ -107,7 +114,7 @@ namespace Bank.Test.API
         public async Task Update_ShouldReturnBadRequest_WhenIdMismatch()
         {
             var id = Guid.NewGuid();
-            var command = new UpdateAccountCommand(Guid.NewGuid(), "123", AccountType.Ahorro, 500m);
+            var command = new UpdateAccountCommand(Guid.NewGuid(), Guid.NewGuid(), "123", AccountType.Ahorro, 500m, true);
 
             var result = await _controller.Update(id, command, CancellationToken.None);
 
@@ -119,7 +126,7 @@ namespace Bank.Test.API
         public async Task Update_ShouldReturnOk_WhenSuccess()
         {
             var id = Guid.NewGuid();
-            var command = new UpdateAccountCommand(id, "123", AccountType.Ahorro, 500m);
+            var command = new UpdateAccountCommand(id,Guid.NewGuid(), "123", AccountType.Ahorro, 500m, true);
             _commandDispatcherMock
                 .Setup(c => c.Dispatch<UpdateAccountCommand, Result<bool>>(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(Result<bool>.Ok(true));
@@ -133,7 +140,7 @@ namespace Bank.Test.API
         public async Task Update_ShouldReturnNotFound_WhenFails()
         {
             var id = Guid.NewGuid();
-            var command = new UpdateAccountCommand(id, "123", AccountType.Ahorro, 500m);
+            var command = new UpdateAccountCommand(id, Guid.NewGuid(), "123", AccountType.Ahorro, 500m, true);
             _commandDispatcherMock
                 .Setup(c => c.Dispatch<UpdateAccountCommand, Result<bool>>(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(Result<bool>.Fail("Account not found"));

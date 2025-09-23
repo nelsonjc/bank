@@ -194,8 +194,7 @@ namespace Bank.Test.API
         public async Task Update_ShouldReturnBadRequest_WhenIdMismatch()
         {
             var command = new UpdateCustomerCommand(
-                Id: Guid.NewGuid(),
-                Password: "newsecret",
+                IdCustomer: Guid.NewGuid(),
                 State: true,
                 Name: "Updated Name",
                 Gender: Gender.Masculino,
@@ -218,8 +217,7 @@ namespace Bank.Test.API
             // Arrange
             var customer = CreateSampleCustomer();
             var command = new UpdateCustomerCommand(
-                Id: customer.Id,
-                Password: customer.Password,
+                IdCustomer: customer.Id,
                 State: customer.State,
                 Name: customer.Person.Name,
                 Gender: customer.Person.Gender,
@@ -254,8 +252,7 @@ namespace Bank.Test.API
         {
             var customer = CreateSampleCustomer();
             var command = new UpdateCustomerCommand(
-                Id: customer.Id,
-                Password: customer.Password,
+                IdCustomer: customer.Id,
                 State: customer.State,
                 Name: customer.Person.Name,
                 Gender: customer.Person.Gender,

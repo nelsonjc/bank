@@ -2,6 +2,7 @@
 using Bank.Application.CQRS.Accounts.Queries;
 using Bank.Domain.Entities;
 using Bank.Domain.Interfaces;
+using Bank.Test.Handlers;
 using FluentAssertions;
 using Moq;
 
@@ -10,7 +11,7 @@ namespace Bank.Test.Application.AccountHandlers
 
 
     [TestFixture]
-    public class GetAccountByIdHandlerTests
+    public class GetAccountByIdHandlerTests : TestBase
     {
         private Mock<IUnitOfWork> _unitOfWorkMock;
         private GetAccountByIdQueryHandler _handler;
@@ -19,13 +20,12 @@ namespace Bank.Test.Application.AccountHandlers
         public void Setup()
         {
             _unitOfWorkMock = new Mock<IUnitOfWork>();
-            _handler = new GetAccountByIdHandler(_unitOfWorkMock.Object);
+            _handler = new GetAccountByIdQueryHandler(_unitOfWorkMock.Object, Mapper);
         }
 
         [Test]
         public async Task Handle_ShouldReturnAccount_WhenAccountExists()
         {
-            // Arrange
             var accountId = Guid.NewGuid();
             var account = new Account
             {
@@ -36,41 +36,38 @@ namespace Bank.Test.Application.AccountHandlers
                 State = true
             };
 
-            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId))
+            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId, It.IsAny<string[]>()))
                 .ReturnsAsync(account);
 
             var query = new GetAccountByIdQuery(accountId);
 
-            // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
-            // Assert
             result.Success.Should().BeTrue();
             result.Data.Should().NotBeNull();
-            result.Data.Id.Should().Be(accountId);
+            result.Data.IdAccount.Should().Be(accountId);
             result.Data.Number.Should().Be("12345");
-            _unitOfWorkMock.Verify(u => u.AccountRepository.GetByIdAsync(accountId), Times.Once);
+
+            _unitOfWorkMock.Verify(u => u.AccountRepository.GetByIdAsync(accountId, It.IsAny<string[]>()), Times.Once);
         }
 
         [Test]
         public async Task Handle_ShouldReturnFail_WhenAccountDoesNotExist()
         {
-            // Arrange
             var accountId = Guid.NewGuid();
 
-            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId))
+            _unitOfWorkMock.Setup(u => u.AccountRepository.GetByIdAsync(accountId, It.IsAny<string[]>()))
                 .ReturnsAsync((Account)null);
 
             var query = new GetAccountByIdQuery(accountId);
 
-            // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
-            // Assert
             result.Success.Should().BeFalse();
             result.Error.Should().Be("Account not found");
             result.Data.Should().BeNull();
-            _unitOfWorkMock.Verify(u => u.AccountRepository.GetByIdAsync(accountId), Times.Once);
+
+            _unitOfWorkMock.Verify(u => u.AccountRepository.GetByIdAsync(accountId, It.IsAny<string[]>()), Times.Once);
         }
     }
 }

@@ -39,7 +39,6 @@ namespace Bank.Test.Application.CustomerHandlers
 
             var command = new UpdateCustomerCommand(
                 customer.Id,
-                Password: "newpass",
                 State: true,
                 Name: "New Name",
                 Gender: Gender.Femenino,
@@ -65,7 +64,6 @@ namespace Bank.Test.Application.CustomerHandlers
             var result = await _handler.Handle(command, CancellationToken.None);
 
             result.Success.Should().BeTrue();
-            customer.Password.Should().Be(command.Password);
             customer.State.Should().Be(command.State);
             customer.Person.Name.Should().Be(command.Name);
             customer.Person.Gender.Should().Be(command.Gender);
@@ -82,7 +80,7 @@ namespace Bank.Test.Application.CustomerHandlers
         public async Task Handle_ShouldReturnFail_WhenCustomerNotFound()
         {
             var id = Guid.NewGuid();
-            var command = new UpdateCustomerCommand(id, "pass", true, "Name", Gender.Masculino, 20, "123", "Addr", "555");
+            var command = new UpdateCustomerCommand(id, true, "Name", Gender.Masculino, 20, "123", "Addr", "555");
 
             _customerRepositoryMock
                 .Setup(r => r.GetByIdAsync(id, It.IsAny<string[]>()))
@@ -98,7 +96,7 @@ namespace Bank.Test.Application.CustomerHandlers
         public async Task Handle_ShouldReturnFail_WhenExceptionThrown()
         {
             var id = Guid.NewGuid();
-            var command = new UpdateCustomerCommand(id, "pass", true, "Name", Gender.Masculino, 20, "123", "Addr", "555");
+            var command = new UpdateCustomerCommand(id, true, "Name", Gender.Masculino, 20, "123", "Addr", "555");
 
             _customerRepositoryMock
                 .Setup(r => r.GetByIdAsync(id, It.IsAny<string[]>()))
