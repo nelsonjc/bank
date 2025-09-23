@@ -1,0 +1,38 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+*.vcxproj.user
+*.vscode/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+packages/
+
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+out-tsc/
+
+# Environment files
+src/environments/*.ts
